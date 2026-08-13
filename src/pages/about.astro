@@ -15,31 +15,43 @@ const fleet = TOURS.filter((t) => t.category === 'sewa-armada');
     </div>
   </section>
 
-  <section style="background:var(--bg-alt);">
+  <section class="section-alt">
     <div class="wrap">
       <div class="eyebrow">Armada Kami</div>
       <h2 class="section-title">Tiga pilihan armada, satu standar layanan</h2>
       <p class="section-lede">Dari rombongan kecil sampai study tour satu sekolah, armada kami menyesuaikan, bukan sebaliknya.</p>
-      <div class="tour-grid">
-        {fleet.map((tour) => <TourCard tour={tour} />)}
+      <div class="fleet-grid">
+        <div class="fleet-featured"><TourCard tour={fleet[0]} /></div>
+        <div class="fleet-side">
+          {fleet.slice(1).map((tour) => <TourCard tour={tour} />)}
+        </div>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="value-grid">
-        <div class="value-card">
-          <h3>Armada terawat</h3>
-          <p>Servis rutin sebelum jalan, dicek sebelum berangkat. Sopir hafal rute luar kota, bukan baru belajar peta.</p>
+      <div class="value-list">
+        <div class="value-row">
+          <span class="value-num">01</span>
+          <div>
+            <h3>Armada terawat</h3>
+            <p>Servis rutin sebelum jalan, dicek sebelum berangkat. Sopir hafal rute luar kota, bukan baru belajar peta.</p>
+          </div>
         </div>
-        <div class="value-card">
-          <h3>Harga transparan</h3>
-          <p>Tidak ada biaya tambahan mendadak di hari H. Semua rincian disebutkan lewat WhatsApp sebelum DP.</p>
+        <div class="value-row">
+          <span class="value-num">02</span>
+          <div>
+            <h3>Harga transparan</h3>
+            <p>Tidak ada biaya tambahan mendadak di hari H. Semua rincian disebutkan lewat WhatsApp sebelum DP.</p>
+          </div>
         </div>
-        <div class="value-card">
-          <h3>Itinerary jelas</h3>
-          <p>Setiap paket punya rencana perjalanan yang bisa dilihat dulu sebelum booking, bukan janji di lapangan.</p>
+        <div class="value-row">
+          <span class="value-num">03</span>
+          <div>
+            <h3>Itinerary jelas</h3>
+            <p>Setiap paket punya rencana perjalanan yang bisa dilihat dulu sebelum booking, bukan janji di lapangan.</p>
+          </div>
         </div>
       </div>
       <div class="about-cta">
@@ -57,14 +69,22 @@ const fleet = TOURS.filter((t) => t.category === 'sewa-armada');
 
   .section-title{font-size:clamp(1.6rem,2.6vw,2.2rem);max-width:26ch;}
   .section-lede{margin-top:14px;font-size:15.5px;color:var(--text-soft);max-width:60ch;}
-  .tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;}
-  @media (max-width:900px){.tour-grid{grid-template-columns:1fr 1fr;}}
-  @media (max-width:600px){.tour-grid{grid-template-columns:1fr;}}
 
-  .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
-  @media (max-width:700px){.value-grid{grid-template-columns:1fr;}}
-  .value-card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:28px;}
-  .value-card h3{font-size:18px;margin-bottom:10px;}
-  .value-card p{font-size:14.5px;color:var(--text-soft);}
-  .about-cta{margin-top:44px;text-align:center;}
+  .fleet-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:24px;margin-top:36px;}
+  .fleet-side{display:flex;flex-direction:column;gap:24px;}
+  .fleet-featured :global(.tour-card){height:100%;}
+  .fleet-featured :global(.tour-card-media){height:280px;}
+  @media (max-width:860px){.fleet-grid{grid-template-columns:1fr;}}
+
+  .value-list{display:flex;flex-direction:column;max-width:820px;}
+  .value-row{
+    display:grid;grid-template-columns:64px 1fr;gap:24px;padding:32px 0;
+    border-top:1px solid var(--hairline);align-items:start;
+  }
+  .value-list .value-row:last-child{border-bottom:1px solid var(--hairline);}
+  .value-num{font-family:'Cormorant Garamond',serif;font-size:32px;color:var(--accent-light);font-weight:600;}
+  .value-row h3{font-size:19px;margin-bottom:8px;}
+  .value-row p{font-size:15px;color:var(--text-soft);max-width:60ch;}
+  @media (max-width:600px){.value-row{grid-template-columns:40px 1fr;gap:16px;}.value-num{font-size:24px;}}
+  .about-cta{margin-top:44px;text-align:left;}
 </style>

@@ -64,7 +64,7 @@ const CATEGORY_TILES = [
   </section>
 
   <!-- PAKET POPULER -->
-  <section style="background:var(--bg-alt);">
+  <section class="section-alt">
     <div class="wrap">
       <div class="eyebrow">Paling Diminati</div>
       <h2 class="section-title">Paket populer</h2>
@@ -115,7 +115,7 @@ const CATEGORY_TILES = [
   </section>
 
   <!-- CARA BOOKING -->
-  <section style="background:var(--bg-alt);">
+  <section class="section-alt">
     <div class="wrap">
       <h2 class="section-title">Cara booking, tanpa ribet</h2>
       <div class="steps">
@@ -174,9 +174,10 @@ const CATEGORY_TILES = [
   .cat-tile{
     display:flex;flex-direction:column;gap:10px;padding:28px 24px;
     background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);
-    transition:border-color .18s ease, transform .18s ease;
+    transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
   }
-  .cat-tile:hover{border-color:rgba(212,180,131,.4);transform:translateY(-3px);}
+  .cat-tile:hover{border-color:rgba(212,180,131,.4);transform:translateY(-3px);box-shadow:var(--shadow);}
+  .cat-tile:active{transform:translateY(-1px) scale(.99);}
   .cat-tile h3{font-size:18px;}
   .cat-tile p{font-size:14px;color:var(--text-soft);}
   .cat-tile .text-link{margin-top:8px;}

@@ -35,14 +35,15 @@ const price = formatPrice(tour.priceFrom);
   .tour-card{
     display:flex;flex-direction:column;
     background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);
-    overflow:hidden;transition:border-color .18s ease, transform .18s ease;
+    overflow:hidden;transition:border-color .18s ease, transform .18s ease, box-shadow .18s ease;
   }
-  .tour-card:hover{border-color:rgba(212,180,131,.4);transform:translateY(-3px);}
+  .tour-card:hover{border-color:rgba(212,180,131,.4);transform:translateY(-3px);box-shadow:var(--shadow);}
+  .tour-card:active{transform:translateY(-1px) scale(.99);}
   .tour-card-media{position:relative;height:190px;}
   .tour-card-media img{width:100%;height:100%;}
   .tour-card-badge{position:absolute;left:14px;top:14px;background:rgba(11,13,18,.75);backdrop-filter:blur(6px);}
   .tour-card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1;}
   .tour-card-body h3{font-size:17px;}
   .tour-card-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-soft);}
-  .tour-card-price{margin-top:auto;padding-top:6px;font-weight:700;font-size:15.5px;color:var(--accent-light);}
+  .tour-card-price{margin-top:auto;padding-top:6px;font-weight:700;font-size:15.5px;color:var(--accent-light);font-variant-numeric:tabular-nums;}
 </style>

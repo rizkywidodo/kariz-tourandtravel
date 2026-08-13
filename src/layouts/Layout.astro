@@ -37,6 +37,9 @@ function isActive(href) {
 </head>
 <body>
 
+<a href="#main-content" class="skip-link">Langsung ke konten</a>
+<div class="grain" aria-hidden="true"></div>
+
 <header>
   <nav class="nav">
     <a href={withBase('/')} class="brand">
@@ -57,7 +60,7 @@ function isActive(href) {
   </nav>
 </header>
 
-<main>
+<main id="main-content">
   <slot />
 </main>
 
