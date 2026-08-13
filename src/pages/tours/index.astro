@@ -1,0 +1,147 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TourCard from '../../components/TourCard.astro';
+import TOURS from '../../data/tours.js';
+import { CATEGORIES } from '../../data/categories.js';
+
+const areas = [...new Set(TOURS.map((t) => t.area))].sort();
+const durations = [...new Set(TOURS.map((t) => t.duration))];
+---
+
+<Layout title="Semua Paket & Armada" description="Katalog lengkap paket wisata dan sewa armada Kariz Tour & Travel di Jabodetabek. Filter berdasarkan kategori, area, durasi, dan harga.">
+  <section class="catalog-hero">
+    <div class="wrap">
+      <div class="eyebrow">Katalog</div>
+      <h1 class="section-title">Semua paket & armada</h1>
+      <p class="catalog-lede">{TOURS.length} pilihan perjalanan dan sewa armada di Jabodetabek dan sekitarnya. Filter sesuai kebutuhan, atau langsung tanya lewat WhatsApp.</p>
+    </div>
+  </section>
+
+  <section class="catalog-body">
+    <div class="wrap">
+      <div class="filters">
+        <div class="filter-pills" id="category-pills">
+          <button class="pill active" data-filter-category="">Semua</button>
+          {CATEGORIES.map((c) => (
+            <button class="pill" data-filter-category={c.slug}>{c.label}</button>
+          ))}
+        </div>
+        <div class="filter-selects">
+          <select id="filter-area">
+            <option value="">Semua area</option>
+            {areas.map((a) => <option value={a}>{a}</option>)}
+          </select>
+          <select id="filter-duration">
+            <option value="">Semua durasi</option>
+            {durations.map((d) => <option value={d}>{d}</option>)}
+          </select>
+          <select id="filter-price">
+            <option value="">Semua harga</option>
+            <option value="0-1000000">Di bawah Rp1.000.000</option>
+            <option value="1000000-2000000">Rp1.000.000 - Rp2.000.000</option>
+            <option value="2000000-999999999">Di atas Rp2.000.000</option>
+          </select>
+        </div>
+      </div>
+
+      <p id="result-count" class="result-count"></p>
+
+      <div class="tour-grid" id="tour-grid">
+        {TOURS.map((tour) => <TourCard tour={tour} />)}
+      </div>
+      <p id="no-results" class="no-results" hidden>Belum ada paket yang cocok dengan filter ini. Coba kombinasi lain, atau tanya langsung lewat WhatsApp.</p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .catalog-hero{padding:64px 0 0;}
+  .catalog-lede{margin-top:16px;font-size:17px;color:var(--text-soft);max-width:60ch;}
+  .catalog-body{padding-top:40px;}
+  .section-title{font-size:clamp(1.8rem,3vw,2.6rem);}
+
+  .filters{display:flex;flex-direction:column;gap:20px;margin-bottom:36px;}
+  .filter-pills{display:flex;flex-wrap:wrap;gap:10px;}
+  .pill{
+    font-family:inherit;font-size:13.5px;font-weight:600;color:var(--text-soft);
+    background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-pill);
+    padding:9px 16px;cursor:pointer;transition:border-color .18s ease, color .18s ease;
+  }
+  .pill:hover{border-color:rgba(212,180,131,.4);}
+  .pill.active{background:var(--accent);border-color:var(--accent);color:var(--on-accent);}
+  .filter-selects{display:flex;flex-wrap:wrap;gap:12px;}
+  .filter-selects select{
+    font-family:inherit;font-size:14px;color:var(--text);
+    background:var(--surface);border:1px solid var(--hairline);border-radius:10px;
+    padding:10px 14px;
+  }
+  .result-count{font-size:13.5px;color:var(--text-soft);margin-bottom:20px;}
+  .tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:900px){.tour-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.tour-grid{grid-template-columns:1fr;}}
+  .no-results{margin-top:32px;font-size:15px;color:var(--text-soft);text-align:center;}
+</style>
+
+<script>
+  function applyInitialCategoryFromUrl() {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('category') || '';
+  }
+
+  function initCatalogFilters() {
+    const cards = Array.from(document.querySelectorAll('.tour-card'));
+    const pills = Array.from(document.querySelectorAll('#category-pills .pill'));
+    const areaSelect = document.getElementById('filter-area');
+    const durationSelect = document.getElementById('filter-duration');
+    const priceSelect = document.getElementById('filter-price');
+    const resultCount = document.getElementById('result-count');
+    const noResults = document.getElementById('no-results');
+    const grid = document.getElementById('tour-grid');
+
+    let activeCategory = applyInitialCategoryFromUrl();
+    pills.forEach((p) => {
+      if (p.dataset.filterCategory === activeCategory) p.classList.add('active');
+      else p.classList.remove('active');
+    });
+
+    function render() {
+      const area = areaSelect.value;
+      const duration = durationSelect.value;
+      const priceRange = priceSelect.value;
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        let visible = true;
+        if (activeCategory && card.dataset.category !== activeCategory) visible = false;
+        if (area && card.dataset.area !== area) visible = false;
+        if (duration && card.dataset.duration !== duration) visible = false;
+        if (priceRange) {
+          const [min, max] = priceRange.split('-').map(Number);
+          const price = Number(card.dataset.price);
+          if (!card.dataset.price || price < min || price > max) visible = false;
+        }
+        card.style.display = visible ? '' : 'none';
+        if (visible) visibleCount += 1;
+      });
+
+      resultCount.textContent = `${visibleCount} paket ditemukan`;
+      grid.hidden = visibleCount === 0;
+      noResults.hidden = visibleCount !== 0;
+    }
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeCategory = pill.dataset.filterCategory;
+        pills.forEach((p) => p.classList.toggle('active', p === pill));
+        render();
+      });
+    });
+    areaSelect.addEventListener('change', render);
+    durationSelect.addEventListener('change', render);
+    priceSelect.addEventListener('change', render);
+
+    render();
+  }
+
+  initCatalogFilters();
+</script>

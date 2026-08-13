@@ -1,0 +1,48 @@
+---
+import { withBase } from '../utils/url.js';
+import { categoryLabel } from '../data/categories.js';
+import { formatPrice } from '../data/tours.js';
+
+const { tour } = Astro.props;
+const price = formatPrice(tour.priceFrom);
+---
+
+<a
+  href={withBase(`/tours/${tour.slug}/`)}
+  class="tour-card"
+  data-category={tour.category}
+  data-area={tour.area}
+  data-duration={tour.duration}
+  data-price={tour.priceFrom ?? ''}
+>
+  <div class="tour-card-media">
+    <img src={tour.images[0]} alt={tour.title} loading="lazy" />
+    <span class="badge badge-accent tour-card-badge">{categoryLabel(tour.category)}</span>
+  </div>
+  <div class="tour-card-body">
+    <h3>{tour.title}</h3>
+    <div class="tour-card-meta">
+      <span>{tour.duration}</span>
+      <span>{tour.capacity}</span>
+    </div>
+    <div class="tour-card-price">
+      {price ? <>mulai {price}</> : <>Hubungi untuk penawaran</>}
+    </div>
+  </div>
+</a>
+
+<style>
+  .tour-card{
+    display:flex;flex-direction:column;
+    background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);
+    overflow:hidden;transition:border-color .18s ease, transform .18s ease;
+  }
+  .tour-card:hover{border-color:rgba(212,180,131,.4);transform:translateY(-3px);}
+  .tour-card-media{position:relative;height:190px;}
+  .tour-card-media img{width:100%;height:100%;}
+  .tour-card-badge{position:absolute;left:14px;top:14px;background:rgba(11,13,18,.75);backdrop-filter:blur(6px);}
+  .tour-card-body{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1;}
+  .tour-card-body h3{font-size:17px;}
+  .tour-card-meta{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--text-soft);}
+  .tour-card-price{margin-top:auto;padding-top:6px;font-weight:700;font-size:15.5px;color:var(--accent-light);}
+</style>

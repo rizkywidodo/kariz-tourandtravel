@@ -1,0 +1,85 @@
+---
+import '../styles/global.css';
+import { withBase } from '../utils/url.js';
+import { waLink } from '../data/tours.js';
+
+const { title, description, image } = Astro.props;
+const pageTitle = title
+  ? `${title} — Kariz Tour & Travel`
+  : 'Kariz Tour & Travel — Sewa Armada & Paket Wisata Jabodetabek';
+const pageDescription =
+  description ||
+  'Sewa mobil pribadi, Hiace, atau bus pariwisata untuk perjalanan wisata di Jabodetabek. Armada terawat, harga disepakati di depan, itinerary jelas. Booking lewat WhatsApp.';
+const ogImage =
+  image || 'https://commons.wikimedia.org/wiki/Special:FilePath/Kebun%20Teh%20dengan%20latar%20belakang%20Pegunungan%20Puncak%2C%20Bogor%20(3).jpg?width=1200';
+
+const path = Astro.url.pathname;
+function isActive(href) {
+  if (href === withBase('/')) return path === href;
+  return path.startsWith(href);
+}
+---
+
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{pageTitle}</title>
+  <meta name="description" content={pageDescription} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={pageDescription} />
+  <meta property="og:image" content={ogImage} />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23b9925a'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='30' font-weight='800' fill='%230b0d12' text-anchor='middle'%3EK%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Geist:wght@400..900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <a href={withBase('/')} class="brand">
+      <span class="brand-mark">K</span>
+      Kariz Tour & Travel
+    </a>
+    <input type="checkbox" id="nav-toggle" />
+    <div class="nav-links">
+      <a href={withBase('/')} class={isActive(withBase('/')) ? 'active' : ''}>Home</a>
+      <a href={withBase('/tours/')} class={isActive(withBase('/tours/')) ? 'active' : ''}>Paket Trip</a>
+      <a href={withBase('/about/')} class={isActive(withBase('/about/')) ? 'active' : ''}>Tentang Kami</a>
+      <a href={withBase('/contact/')} class={isActive(withBase('/contact/')) ? 'active' : ''}>Kontak</a>
+    </div>
+    <div class="nav-cta">
+      <a class="btn btn-accent" style="padding:11px 20px;font-size:14px;" href={waLink('Halo, saya mau tanya soal sewa armada dan paket wisata Jabodetabek.')}>Chat via WhatsApp</a>
+      <label class="hamburger" for="nav-toggle"><span></span><span></span><span></span></label>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <slot />
+</main>
+
+<footer id="kontak">
+  <div class="footer-glow"></div>
+  <div class="wrap footer-cta">
+    <h2 class="serif">Perjalanan Anda,<br /><em>kami yang atur</em></h2>
+    <p>Ceritakan rencananya lewat WhatsApp, tim Kariz bantu siapkan armada dan itinerary yang sesuai.</p>
+    <a class="btn btn-accent" href={waLink('Halo, saya mau tanya-tanya soal Kariz Tour & Travel.')}>Chat via WhatsApp</a>
+  </div>
+  <div class="wrap footer-info">
+    <a href={withBase('/')} class="brand">
+      <span class="brand-mark">K</span>
+      Kariz Tour & Travel
+    </a>
+    <span>Area layanan: Jabodetabek & sekitarnya</span>
+    <span>&copy; 2026 Kariz Tour & Travel</span>
+  </div>
+  <div class="wrap" style="margin-top:16px;font-size:12px;color:#4a4f5c;">
+    Foto lokasi dan armada: Wikimedia Commons, lisensi CC BY-SA 4.0. Itinerary bersifat contoh, dapat disesuaikan.
+  </div>
+</footer>
+
+</body>
+</html>

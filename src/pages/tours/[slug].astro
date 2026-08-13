@@ -1,0 +1,200 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import TourCard from '../../components/TourCard.astro';
+import TOURS, { getRelatedTours, formatPrice, waLink } from '../../data/tours.js';
+import { categoryLabel } from '../../data/categories.js';
+
+export function getStaticPaths() {
+  return TOURS.map((tour) => ({ params: { slug: tour.slug }, props: { tour } }));
+}
+
+const { tour } = Astro.props;
+const price = formatPrice(tour.priceFrom);
+const related = getRelatedTours(tour);
+
+const itineraryHasDays = tour.itinerary.some((step) => step.day);
+const itineraryDays = itineraryHasDays
+  ? [...new Set(tour.itinerary.map((s) => s.day))].map((day) => ({
+      day,
+      steps: tour.itinerary.filter((s) => s.day === day),
+    }))
+  : null;
+
+const waMessage = `Halo, saya mau tanya soal ${tour.title}.`;
+---
+
+<Layout title={tour.title} description={tour.summary} image={tour.images[0]}>
+  <section class="tour-detail">
+    <div class="wrap">
+      <div class="crumb-row">
+        <span class="badge badge-accent">{categoryLabel(tour.category)}</span>
+        <span class="badge badge-outline">{tour.area}</span>
+      </div>
+      <h1 class="tour-title serif">{tour.title}</h1>
+      <div class="tour-meta-row">
+        <span>{tour.duration}</span>
+        <span>{tour.capacity}</span>
+      </div>
+
+      <div class="gallery" style={`--count:${tour.images.length}`}>
+        {tour.images.map((src, i) => (
+          <img src={src} alt={`${tour.title} - foto ${i + 1}`} class={i === 0 ? 'gallery-main' : 'gallery-thumb'} loading={i === 0 ? 'eager' : 'lazy'} />
+        ))}
+      </div>
+
+      <div class="detail-grid">
+        <div class="detail-main">
+          <p class="summary">{tour.summary}</p>
+
+          <div class="detail-section">
+            <h2>Highlights</h2>
+            <ul class="check-list">
+              {tour.highlights.map((h) => (
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4.5 4.5L19 7"/></svg>
+                  {h}
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {tour.itinerary.length > 0 && (
+            <div class="detail-section">
+              <h2>Itinerary</h2>
+              {tour.isSampleItinerary && <p class="hint">Contoh susunan acara, dapat disesuaikan dengan kebutuhan Anda.</p>}
+              {itineraryDays ? (
+                itineraryDays.map((d) => (
+                  <div>
+                    <div class="itin-day">Hari {d.day}</div>
+                    <ol class="itin-list">
+                      {d.steps.map((s) => (
+                        <li><span class="itin-time">{s.time}</span>{s.activity}</li>
+                      ))}
+                    </ol>
+                  </div>
+                ))
+              ) : (
+                <ol class="itin-list">
+                  {tour.itinerary.map((s) => (
+                    <li><span class="itin-time">{s.time}</span>{s.activity}</li>
+                  ))}
+                </ol>
+              )}
+            </div>
+          )}
+
+          <div class="detail-section include-exclude">
+            <div>
+              <h2>Termasuk</h2>
+              <ul class="dash-list">
+                {tour.included.map((i) => <li>{i}</li>)}
+              </ul>
+            </div>
+            <div>
+              <h2>Tidak Termasuk</h2>
+              <ul class="dash-list">
+                {tour.excluded.map((e) => <li>{e}</li>)}
+              </ul>
+            </div>
+          </div>
+
+          <div class="detail-section">
+            <h2>Info Penting</h2>
+            <p class="info-line"><strong>Titik jemput:</strong> {tour.meetingPoint}</p>
+            <ul class="dash-list">
+              {tour.notes.map((n) => <li>{n}</li>)}
+            </ul>
+          </div>
+        </div>
+
+        <aside class="sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-price">{price ? <>mulai {price}</> : 'Hubungi untuk penawaran'}</div>
+            {tour.priceNote && <div class="sidebar-note">{tour.priceNote}</div>}
+            <div class="sidebar-meta">
+              <div><span>Durasi</span>{tour.duration}</div>
+              <div><span>Kapasitas</span>{tour.capacity}</div>
+            </div>
+            <a class="btn btn-accent sidebar-btn" href={waLink(waMessage)}>Chat WhatsApp untuk Booking</a>
+          </div>
+        </aside>
+      </div>
+
+      {related.length > 0 && (
+        <div class="related">
+          <h2 class="section-title">Tour lain yang mungkin Anda suka</h2>
+          <div class="tour-grid">
+            {related.map((t) => <TourCard tour={t} />)}
+          </div>
+        </div>
+      )}
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .tour-detail{padding-top:56px;}
+  .crumb-row{display:flex;gap:10px;flex-wrap:wrap;}
+  .tour-title{margin-top:16px;font-size:clamp(1.9rem,3.4vw,2.8rem);line-height:1.15;}
+  .tour-meta-row{display:flex;gap:16px;margin-top:14px;font-size:14.5px;color:var(--text-soft);}
+
+  .gallery{
+    margin-top:32px;display:grid;gap:12px;
+    grid-template-columns:2fr 1fr;
+  }
+  .gallery-main{grid-row:1 / -1;height:100%;min-height:280px;border-radius:var(--radius-card);width:100%;}
+  .gallery-thumb{height:100%;min-height:134px;border-radius:var(--radius-card);width:100%;}
+  .gallery[style*="--count:1"]{grid-template-columns:1fr;}
+  .gallery[style*="--count:1"] .gallery-main{min-height:380px;}
+  @media (max-width:700px){
+    .gallery{grid-template-columns:1fr;}
+    .gallery-main{min-height:220px;}
+    .gallery-thumb{min-height:180px;}
+  }
+
+  .detail-grid{margin-top:48px;display:grid;grid-template-columns:1.7fr 1fr;gap:48px;align-items:start;}
+  @media (max-width:900px){
+    .detail-grid{grid-template-columns:1fr;gap:28px;}
+    .sidebar{order:-1;}
+  }
+
+  .summary{font-size:17px;color:var(--text-soft);max-width:65ch;}
+  .detail-section{margin-top:40px;}
+  .detail-section h2{font-size:19px;margin-bottom:16px;}
+  .hint{font-size:13.5px;color:var(--text-soft);margin-bottom:14px;font-style:italic;}
+
+  .check-list{display:flex;flex-direction:column;gap:10px;}
+  .check-list li{display:flex;gap:10px;font-size:15px;color:var(--text-soft);align-items:flex-start;}
+  .check-list svg{width:17px;height:17px;stroke:var(--accent-light);stroke-width:2;flex-shrink:0;margin-top:3px;}
+
+  .itin-day{font-size:12px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.06em;margin:18px 0 8px;}
+  .itin-day:first-child{margin-top:0;}
+  .itin-list{list-style:none;display:flex;flex-direction:column;gap:10px;}
+  .itin-list li{display:flex;gap:14px;font-size:14.5px;color:var(--text-soft);line-height:1.4;}
+  .itin-time{flex-shrink:0;width:48px;color:var(--text);font-weight:600;font-variant-numeric:tabular-nums;}
+
+  .include-exclude{display:grid;grid-template-columns:1fr 1fr;gap:32px;}
+  @media (max-width:600px){.include-exclude{grid-template-columns:1fr;}}
+  .dash-list{display:flex;flex-direction:column;gap:8px;}
+  .dash-list li{position:relative;padding-left:16px;font-size:14.5px;color:var(--text-soft);}
+  .dash-list li::before{content:"–";position:absolute;left:0;color:var(--text-soft);}
+  .info-line{font-size:14.5px;color:var(--text-soft);margin-bottom:12px;}
+  .info-line strong{color:var(--text);}
+
+  .sidebar-card{
+    background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);
+    padding:28px;position:sticky;top:96px;
+  }
+  .sidebar-price{font-size:24px;font-weight:700;color:var(--accent-light);}
+  .sidebar-note{font-size:13px;color:var(--text-soft);margin-top:4px;}
+  .sidebar-meta{margin-top:20px;padding-top:20px;border-top:1px solid var(--hairline);display:flex;flex-direction:column;gap:10px;}
+  .sidebar-meta div{display:flex;justify-content:space-between;font-size:14px;}
+  .sidebar-meta span{color:var(--text-soft);}
+  .sidebar-btn{margin-top:24px;width:100%;justify-content:center;}
+
+  .related{margin-top:96px;}
+  .section-title{font-size:clamp(1.5rem,2.4vw,2rem);margin-bottom:32px;}
+  .tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:900px){.tour-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.tour-grid{grid-template-columns:1fr;}}
+</style>

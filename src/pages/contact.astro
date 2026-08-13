@@ -1,0 +1,48 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { waLink } from '../data/tours.js';
+---
+
+<Layout title="Kontak" description="Hubungi Kariz Tour & Travel lewat WhatsApp untuk booking paket wisata atau sewa armada di Jabodetabek.">
+  <section class="contact-hero">
+    <div class="footer-glow"></div>
+    <div class="wrap contact-wrap">
+      <div class="eyebrow" style="text-align:center;">Kontak</div>
+      <h1 class="serif">Ada rencana perjalanan?<br /><em>Ceritakan lewat WhatsApp</em></h1>
+      <p class="lede">Kami balas dalam hitungan menit di jam kerja. Sebutkan tanggal, tujuan, dan jumlah rombongan supaya bisa langsung dibantu carikan armada yang pas.</p>
+      <a class="btn btn-accent contact-btn" href={waLink('Halo, saya mau tanya-tanya soal Kariz Tour & Travel.')}>Chat via WhatsApp</a>
+
+      <div class="contact-info">
+        <div>
+          <span>Area layanan</span>
+          <strong>Jabodetabek & sekitarnya</strong>
+        </div>
+        <div>
+          <span>Jam respons</span>
+          <strong>Setiap hari, biasanya dalam hitungan menit</strong>
+        </div>
+        <div>
+          <span>Pembayaran</span>
+          <strong>Transfer bank, konfirmasi via WhatsApp</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .contact-hero{padding:96px 0 120px;text-align:center;position:relative;overflow:hidden;}
+  .contact-wrap{position:relative;max-width:640px;margin:0 auto;}
+  .contact-hero h1{font-size:clamp(2.1rem,3.6vw,3.2rem);line-height:1.25;padding-bottom:.15em;}
+  .contact-hero h1 em{color:var(--accent-light);font-style:italic;}
+  .contact-hero .lede{margin:20px auto 0;font-size:16.5px;color:var(--text-soft);max-width:56ch;}
+  .contact-btn{margin-top:34px;}
+
+  .contact-info{
+    margin-top:64px;padding-top:40px;border-top:1px solid var(--hairline);
+    display:grid;grid-template-columns:repeat(3,1fr);gap:28px;text-align:left;
+  }
+  @media (max-width:700px){.contact-info{grid-template-columns:1fr;}}
+  .contact-info span{display:block;font-size:12.5px;color:var(--text-soft);text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px;}
+  .contact-info strong{display:block;font-size:15px;font-weight:600;}
+</style>

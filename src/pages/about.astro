@@ -1,0 +1,70 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TourCard from '../components/TourCard.astro';
+import TOURS, { waLink } from '../data/tours.js';
+
+const fleet = TOURS.filter((t) => t.category === 'sewa-armada');
+---
+
+<Layout title="Tentang Kami" description="Kariz Tour & Travel: penyedia armada dan paket wisata Jabodetabek dengan mobil pribadi, Hiace, dan bus pariwisata.">
+  <section class="about-hero">
+    <div class="wrap">
+      <div class="eyebrow">Tentang Kami</div>
+      <h1 class="serif">Perjalanan Anda,<br /><em>kami yang atur</em></h1>
+      <p class="lede">Kariz Tour & Travel melayani perjalanan wisata dan sewa armada di Jabodetabek dan sekitarnya. Kami percaya perjalanan yang baik dimulai dari armada yang terawat, sopir yang bisa diandalkan, dan harga yang jelas sejak awal, bukan kejutan di tengah jalan.</p>
+    </div>
+  </section>
+
+  <section style="background:var(--bg-alt);">
+    <div class="wrap">
+      <div class="eyebrow">Armada Kami</div>
+      <h2 class="section-title">Tiga pilihan armada, satu standar layanan</h2>
+      <p class="section-lede">Dari rombongan kecil sampai study tour satu sekolah, armada kami menyesuaikan, bukan sebaliknya.</p>
+      <div class="tour-grid">
+        {fleet.map((tour) => <TourCard tour={tour} />)}
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="value-grid">
+        <div class="value-card">
+          <h3>Armada terawat</h3>
+          <p>Servis rutin sebelum jalan, dicek sebelum berangkat. Sopir hafal rute luar kota, bukan baru belajar peta.</p>
+        </div>
+        <div class="value-card">
+          <h3>Harga transparan</h3>
+          <p>Tidak ada biaya tambahan mendadak di hari H. Semua rincian disebutkan lewat WhatsApp sebelum DP.</p>
+        </div>
+        <div class="value-card">
+          <h3>Itinerary jelas</h3>
+          <p>Setiap paket punya rencana perjalanan yang bisa dilihat dulu sebelum booking, bukan janji di lapangan.</p>
+        </div>
+      </div>
+      <div class="about-cta">
+        <a class="btn btn-accent" href={waLink('Halo, saya mau tanya-tanya soal Kariz Tour & Travel.')}>Chat via WhatsApp</a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .about-hero{padding:72px 0 24px;}
+  .about-hero h1{font-size:clamp(2.1rem,3.6vw,3.4rem);line-height:1.2;padding-bottom:.1em;}
+  .about-hero h1 em{color:var(--accent-light);font-style:italic;}
+  .about-hero .lede{margin-top:22px;font-size:17px;color:var(--text-soft);max-width:65ch;}
+
+  .section-title{font-size:clamp(1.6rem,2.6vw,2.2rem);max-width:26ch;}
+  .section-lede{margin-top:14px;font-size:15.5px;color:var(--text-soft);max-width:60ch;}
+  .tour-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:36px;}
+  @media (max-width:900px){.tour-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.tour-grid{grid-template-columns:1fr;}}
+
+  .value-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media (max-width:700px){.value-grid{grid-template-columns:1fr;}}
+  .value-card{background:var(--surface);border:1px solid var(--hairline);border-radius:var(--radius-card);padding:28px;}
+  .value-card h3{font-size:18px;margin-bottom:10px;}
+  .value-card p{font-size:14.5px;color:var(--text-soft);}
+  .about-cta{margin-top:44px;text-align:center;}
+</style>
